@@ -172,8 +172,7 @@ public class MainActivity extends Activity {
         if (value instanceof String) {
             writeOscString(out, ",s" + (notify ? "T" : "") + (keyboard ? "T" : ""));
             writeOscString(out, (String) value);
-            if (notify) out.writeInt(1);
-            if (keyboard) out.writeInt(1);
+            // OSC boolean values are encoded in the type tag (T/F), with no payload bytes.
         } else if (value instanceof Boolean) {
             writeOscString(out, (Boolean) value ? ",T" : ",F");
         } else {
