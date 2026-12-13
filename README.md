@@ -2,26 +2,24 @@
 
 Compagnon Android expérimental pour VRChat sur Meta Quest 2 autonome.
 
-## État actuel
+## Fonctions implémentées
 
-Le prototype Android est compilable via GitHub Actions et permet d'envoyer des messages OSC à VRChat. Le test utilisateur a confirmé qu'un message « Salut ! » apparaît dans la chatbox VRChat.
-
-Fonctions présentes :
 - Configuration de l'hôte et du port OSC.
+- Déplacement du joueur via les commandes OSC Input de VRChat :
+  - axe avant / arrière : `/input/Vertical` (float de -1 à 1)
+  - axe gauche / droite : `/input/Horizontal` (float de -1 à 1)
+  - boutons directionnels maintenus : `/input/MoveForward`, `MoveBackward`, `MoveLeft`, `MoveRight`
+  - saut et course : `/input/Jump`, `/input/Run`
 - Envoi de messages dans la chatbox VRChat.
 - Envoi de paramètres booléens d'avatar.
 
-## Limite essentielle : déplacement du joueur
+Les axes sont remis à zéro lorsque l'utilisateur relâche le curseur ou utilise le bouton d'arrêt.
 
-Les fonctions suivantes ne sont PAS implémentées :
-- Réglage de la hauteur du playspace de VRChat.
-- Space Drag.
-- Fly / gravité personnalisée.
-- Téléportation du joueur.
+## Ce que ce déplacement fait — et ne fait pas
 
-OSC ne fournit pas ces commandes de déplacement. Les API OpenXR et Meta de tracking permettent à une application de lire et gérer son propre espace de référence, mais ne donnent pas à une application compagnon le contrôle de l'espace de référence d'une autre application comme VRChat. La documentation Meta précise qu'une application ne dispose pas d'une API pour demander une modification de la définition de l'espace local système.
+Les commandes `/input/` demandent à VRChat d'effectuer les mouvements normaux du joueur. Elles peuvent donc déplacer le joueur dans le monde, mais ne constituent pas un Space Drag : elles ne déplacent pas directement le playspace, ne modifient pas la position du suivi physique et ne changent pas la hauteur du tracking VR.
 
-Il serait donc trompeur d'ajouter des boutons de hauteur ou de Space Drag qui ne feraient qu'envoyer des paquets OSC sans effet réel.
+Le fonctionnement des commandes Input dépend du mode VR, du monde et des réglages de VRChat. À tester sur Quest 2.
 
 ## Sécurité
 
@@ -36,12 +34,8 @@ Il serait donc trompeur d'ajouter des boutons de hauteur ou de Space Drag qui ne
 - VRChat autonome.
 - Android / Meta Horizon OS.
 
-## Pistes de développement
+## Documentation
 
-Toute future tentative de contrôle du playspace devra reposer sur une API officiellement accessible et être testée sur Quest 2 avant d'être présentée comme fonctionnelle. Une interface flottante Spatial SDK ne doit pas être confondue avec un contrôle du playspace de VRChat.
-
-## Documentation technique
-
-- [Meta OpenXR Input API](https://developers.meta.com/vr/documentation/native/android/mobile-openxr-input/)
-- [Meta Spatial SDK – VR basics](https://developers.meta.com/vr/documentation/android-apps/spatial-sdk/spatial-sdk-vr-basics/)
-- [Meta Mobile SDK – tracking space notes](https://developers.meta.com/vr/documentation/native/android/mobile-native-migration-archive/)
+- [VRChat OSC Input](https://docs.vrchat.com/docs/osc-as-input-controller)
+- [VRChat OSC Overview](https://docs.vrchat.com/docs/osc-overview)
+- [VRChat OSC Avatar Parameters](https://docs.vrchat.com/docs/osc-avatar-parameters)
