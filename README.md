@@ -1,40 +1,47 @@
 # OVR Quest 2
 
-Projet expérimental d'interface compagnon pour VRChat sur Meta Quest 2, sans PC.
+Compagnon Android expérimental pour VRChat sur Meta Quest 2 autonome.
 
-## Objectif
+## État actuel
 
-Créer une application Android installable sur Quest 2 qui propose une interface simple pour les fonctions réellement accessibles depuis un casque autonome.
+Le prototype Android est compilable via GitHub Actions et permet d'envoyer des messages OSC à VRChat. Le test utilisateur a confirmé qu'un message « Salut ! » apparaît dans la chatbox VRChat.
 
-## Périmètre du premier prototype
+Fonctions présentes :
+- Configuration de l'hôte et du port OSC.
+- Envoi de messages dans la chatbox VRChat.
+- Envoi de paramètres booléens d'avatar.
 
-- Interface de commandes OSC pour VRChat.
-- Configuration de l'adresse et du port OSC, sans demander de mot de passe Meta ou VRChat.
-- Affichage de l'état de connexion et aide au dépannage.
-- Documentation claire pour activer OSC dans VRChat.
+## Limite essentielle : déplacement du joueur
 
-## Limites techniques importantes
+Les fonctions suivantes ne sont PAS implémentées :
+- Réglage de la hauteur du playspace de VRChat.
+- Space Drag.
+- Fly / gravité personnalisée.
+- Téléportation du joueur.
 
-OSC permet d'envoyer les commandes et paramètres que VRChat expose. Il ne donne pas, à lui seul, le droit de déplacer librement le playspace, de modifier la gravité du monde ou de téléporter le joueur.
+OSC ne fournit pas ces commandes de déplacement. Les API OpenXR et Meta de tracking permettent à une application de lire et gérer son propre espace de référence, mais ne donnent pas à une application compagnon le contrôle de l'espace de référence d'une autre application comme VRChat. La documentation Meta précise qu'une application ne dispose pas d'une API pour demander une modification de la définition de l'espace local système.
 
-Les fonctions Space Drag, Fly, réglage de gravité et téléportation ne seront donc pas annoncées comme disponibles tant qu'une méthode compatible avec Quest 2 autonome n'aura pas été démontrée et testée.
+Il serait donc trompeur d'ajouter des boutons de hauteur ou de Space Drag qui ne feraient qu'envoyer des paquets OSC sans effet réel.
 
-Une éventuelle interface flottante par-dessus VRChat dépend aussi des possibilités et restrictions de Meta Quest OS. Elle sera étudiée séparément du contrôle OSC.
+## Sécurité
 
-## Sécurité et confidentialité
-
-- Aucun identifiant ni mot de passe Meta/VRChat demandé.
+- Aucun mot de passe Meta ou VRChat demandé.
 - Aucun accès aux fichiers privés de VRChat.
-- Pas de root ni de modification de l'application VRChat.
-- Permissions Android limitées au strict nécessaire.
-- Code source public pour permettre l'inspection.
+- Pas de root ni de modification de VRChat.
+- Le code source est public.
 
-## État du projet
+## Plateforme
 
-Le dépôt contient pour le moment la définition du projet. Aucun APK n'est encore disponible. Le premier jalon sera un prototype OSC minimal, puis sa compilation et ses essais sur Quest 2.
+- Meta Quest 2 autonome.
+- VRChat autonome.
+- Android / Meta Horizon OS.
 
-## Plateforme cible
+## Pistes de développement
 
-- Meta Quest 2
-- VRChat en mode autonome
-- Android / Meta Quest OS
+Toute future tentative de contrôle du playspace devra reposer sur une API officiellement accessible et être testée sur Quest 2 avant d'être présentée comme fonctionnelle. Une interface flottante Spatial SDK ne doit pas être confondue avec un contrôle du playspace de VRChat.
+
+## Documentation technique
+
+- [Meta OpenXR Input API](https://developers.meta.com/vr/documentation/native/android/mobile-openxr-input/)
+- [Meta Spatial SDK – VR basics](https://developers.meta.com/vr/documentation/android-apps/spatial-sdk/spatial-sdk-vr-basics/)
+- [Meta Mobile SDK – tracking space notes](https://developers.meta.com/vr/documentation/native/android/mobile-native-migration-archive/)
