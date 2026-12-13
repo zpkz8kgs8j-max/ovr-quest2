@@ -1,0 +1,16 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.ovrquest.companion'
+    compileSdk 35
+
+    defaultConfig {
+        applicationId 'com.ovrquest.companion'
+        minSdk 29
+        targetSdk 32
+        versionCode 1
+        versionName '0.1.0'
+    }
+}
